@@ -1,0 +1,57 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "saris-skills",
+  "version": "1.0.0",
+  "owner": {
+    "name": "Saris Kia",
+    "email": "saris.kiat@gmail.com",
+    "url": "https://github.com/sariskiat/saris-skills"
+  },
+  "metadata": {
+    "description": "Personal agentic workflow skills — coding standards, TDD, grill-me, PRD writing, issue decomposition, architecture review, session hygiene, and the ralph AFK loop",
+    "version": "1.0.0",
+    "homepage": "https://github.com/sariskiat/saris-skills",
+    "repository": "https://github.com/sariskiat/saris-skills",
+    "license": "Unlicense",
+    "keywords": [
+      "skills",
+      "workflow",
+      "agentic",
+      "tdd",
+      "ralph",
+      "afk"
+    ]
+  },
+  "plugins": [
+    {
+      "name": "saris-skill",
+      "description": "Personal agentic workflow skills for Saris — coding standards, implementation philosophy, hard gates, grill-me, write-prd, prd-to-issues, improve-codebase-architecture, session-hygiene, afk-criteria, review-protocol, and bootstrap-project",
+      "version": "2.0.0",
+      "author": {
+        "name": "Saris Kia",
+        "email": "saris.kiat@gmail.com"
+      },
+      "repository": "https://github.com/sariskiat/saris-skills",
+      "license": "Unlicense",
+      "keywords": [
+        "skills",
+        "workflow",
+        "agentic",
+        "tdd",
+        "code-standards",
+        "implementation-philosophy",
+        "hard-gates",
+        "grill-me",
+        "write-prd",
+        "prd-to-issues",
+        "improve-codebase-architecture",
+        "session-hygiene",
+        "afk-criteria",
+        "review-protocol",
+        "bootstrap-project"
+      ],
+      "category": "skills",
+      "source": "./plugins/saris-skill"
+    }
+  ]
+}
