@@ -1,35 +1,92 @@
 ---
 name: prd-to-issues
-description: Break a PRD into independently grabbable Kanban issues using vertical slices (tracer bullets). Use after write-prd produces a PRD — human reviews issues before handing off to AFK.
+description: Break a PRD into independently-workable issues and write each as a local markdown file in issues/. Use when the user wants to turn a PRD into a list of concrete tasks.
 ---
 
 # PRD to Issues
 
-Break the PRD into independently grabbable Kanban issues using vertical slices (tracer bullets).
+Break a PRD into independently-grabbable issues using vertical slices (tracer bullets), written as local markdown files.
 
-## Vertical Slice Rule (mandatory)
+## Process
 
-Every issue must cross ALL layers end-to-end: data → logic → API → UI.
-Never produce horizontal slices (all DB work, then all API work, then all UI work).
+### 1. Locate the PRD
 
-**Tracer bullet:** the first issue must be the thinnest complete vertical slice through the entire system that produces something visible/testable. Think anti-aircraft tracer bullets — you need to see the line in the sky immediately to confirm you're aimed correctly.
+Ask the user for the PRD file path (e.g. `issues/prd.md`).
 
-## Each Issue Must Include
+If the PRD is not already in your context window, read it from the file.
 
-- **Title** (imperative, specific)
-- **Type:** AFK or human-in-loop
-- **Priority:** bug | infra | tracer-bullet | polish | quick-win
-- **Blocked by:** list of other issue titles that must be done first (DAG, not sequential)
-- **Acceptance criteria:** user-visible behaviour, must include TDD gate
-- **Files to create/modify:** from module map in PRD
+### 2. Explore the codebase (optional)
 
-## Blocking Relationship Quiz (run before finalising)
+If you have not already explored the codebase, do so to understand the current state of the code.
 
-1. Is issue 1 a true vertical slice? (If not, it's horizontal — rework it)
-2. Does every issue have "Blocked by" filled (or explicitly "nothing")?
-3. Can issues with no blocking be worked in parallel by independent agents?
-4. Does any issue require reading another in-progress issue? (If yes, add a block)
+### 3. Draft vertical slices
 
-**Result:** a directed acyclic graph (DAG) where multiple agents can work in parallel on unblocked issues, then pick up newly unblocked issues in phase 2, etc.
+Break the PRD into **tracer bullet** issues. Each issue is a thin vertical slice that cuts through ALL integration layers end-to-end, NOT a horizontal slice of one layer.
 
-After review and approval: hand off to ralph.
+Slices may be 'HITL' or 'AFK'. HITL slices require human interaction, such as an architectural decision or a design review. AFK slices can be implemented and merged without human interaction. Prefer AFK over HITL where possible.
+
+<vertical-slice-rules>
+- Each slice delivers a narrow but COMPLETE path through every layer (schema, API, UI, tests)
+- A completed slice is demoable or verifiable on its own
+- Prefer many thin slices over few thick ones
+</vertical-slice-rules>
+
+### 4. Quiz the user
+
+Present the proposed breakdown as a numbered list. For each slice, show:
+
+- **Title**: short descriptive name
+- **Type**: HITL / AFK
+- **Blocked by**: which other slices (if any) must complete first
+- **User stories covered**: which user stories from the PRD this addresses
+
+Ask the user:
+
+- Does the granularity feel right? (too coarse / too fine)
+- Are the dependency relationships correct?
+- Should any slices be merged or split further?
+- Are the correct slices marked as HITL and AFK?
+
+Iterate until the user approves the breakdown.
+
+### 5. Create the issue files
+
+For each approved slice, write a markdown file in `issues/` using the naming pattern `issues/NNN-short-title.md` (e.g. `issues/001-add-user-auth.md`).
+
+Number issues starting from the next available number (check what files already exist in `issues/`).
+
+Create files in dependency order (blockers first) so you can reference real filenames in the "Blocked by" field.
+
+Do NOT use `gh issue create` or any GitHub CLI commands. Do NOT reference GitHub issue numbers. Use local filenames for all cross-references.
+
+<issue-template>
+## Parent PRD
+
+`issues/prd.md` (or whichever PRD file was used)
+
+## What to build
+
+A concise description of this vertical slice. Describe the end-to-end behavior, not layer-by-layer implementation. Reference specific sections of the parent PRD rather than duplicating content.
+
+## Acceptance criteria
+
+- [ ] Criterion 1
+- [ ] Criterion 2
+- [ ] Criterion 3
+
+## Blocked by
+
+- Blocked by `issues/NNN-title.md` (if any)
+
+Or "None - can start immediately" if no blockers.
+
+## User stories addressed
+
+Reference by number from the parent PRD:
+
+- User story 3
+- User story 7
+
+</issue-template>
+
+Do NOT close or modify the parent PRD file.
