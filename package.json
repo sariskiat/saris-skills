@@ -1,0 +1,28 @@
+{
+  "name": "saris-skills",
+  "version": "2.0.0",
+  "description": "Personal agentic workflow skills for OpenCode — coding standards, TDD, grill-me, PRD writing, issue decomposition, architecture review, session hygiene, and the ralph AFK loop",
+  "type": "module",
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "plugins/"
+  ],
+  "keywords": [
+    "opencode",
+    "plugin",
+    "skills",
+    "workflow",
+    "agentic",
+    "tdd"
+  ],
+  "author": "Saris Kia <saris.kiat@gmail.com>",
+  "license": "Unlicense",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sariskiat/saris-skills"
+  },
+  "dependencies": {
+    "@opencode-ai/plugin": "^1.14.48"
+  }
+}
